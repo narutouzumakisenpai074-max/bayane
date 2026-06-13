@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>❤️ بيان × عبدالرحمان ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+overflow:hidden;
+
+position:relative;
+
+background:
+linear-gradient(
+-45deg,
+#ff8fc8,
+#ffc3df,
+#ffd9ec,
+#ffb4d4
+);
+
+background-size:400% 400%;
+
+animation:bgMove 15s ease infinite;
+
+}
+
+@keyframes bgMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+.background-hearts{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:0;
+
+}
+
+.bg-heart{
+
+position:absolute;
+
+color:rgba(255,255,255,.25);
+
+animation:floatHeart linear forwards;
+
+}
+
+@keyframes floatHeart{
+
+from{
+transform:
+translateY(110vh);
+opacity:1;
+}
+
+to{
+transform:
+translateY(-120px);
+opacity:0;
+}
+
+}
+
+.container{
+
+width:92%;
+
+max-width:450px;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.card{
+
+background:
+rgba(20,20,20,.35);
+
+backdrop-filter:
+blur(20px);
+
+-webkit-backdrop-filter:
+blur(20px);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+border-radius:30px;
+
+padding:25px;
+
+text-align:center;
+
+color:white;
+
+box-shadow:
+0 15px 40px rgba(0,0,0,.25);
+
+animation:
+fadeIn .5s ease;
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:
+translateY(25px);
+}
+
+to{
+opacity:1;
+transform:
+translateY(0);
+}
+
+}
+
+.card img{
+
+width:100%;
+
+max-width:280px;
+
+display:block;
+
+margin:auto;
+
+border-radius:24px;
+
+margin-bottom:18px;
+
+}
+
+.question{
+
+font-size:28px;
+
+font-weight:800;
+
+line-height:1.7;
+
+margin-bottom:18px;
+
+}
+
+.btn{
+
+background:#ff4f93;
+
+color:white;
+
+border:none;
+
+padding:14px 28px;
+
+font-size:18px;
+
+font-weight:700;
+
+border-radius:999px;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+.btn:hover{
+
+transform:scale(1.05);
+
+}
+
+.btn-love{
+
+background:#ff2d75;
+
+}
+
+.btn-no{
+
+background:#888;
+
+position:absolute;
+
+}
+
+.buttons{
+
+position:relative;
+
+height:140px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:15px;
+
+margin-top:15px;
+
+}
+
+.big-heart{
+
+font-size:90px;
+
+animation:
+pulse 1s infinite,
+shake 2s infinite;
+
+cursor:pointer;
+
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.15);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+@keyframes shake{
+
+0%,100%{
+rotate:0deg;
+}
+
+25%{
+rotate:-5deg;
+}
+
+75%{
+rotate:5deg;
+}
+
+}
+
+.click-heart{
+
+position:fixed;
+
+pointer-events:none;
+
+font-size:24px;
+
+animation:
+heartBurst 1.5s linear forwards;
+
+z-index:9999;
+
+}
+
+@keyframes heartBurst{
+
+from{
+
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+
+}
+
+to{
+
+opacity:0;
+
+transform:
+translateY(-120px)
+scale(1.8);
+
+}
+
+}
+
+.typewriter{
+
+font-size:18px;
+
+line-height:2;
+
+font-weight:600;
+
+white-space:pre-line;
+
+min-height:250px;
+
+}
+
+.share-btn{
+
+margin-top:20px;
+
+}
+
+@media(max-width:480px){
+
+.question{
+
+font-size:22px;
+
+}
+
+.btn{
+
+font-size:16px;
+
+padding:12px 22px;
+
+}
+
+.card{
+
+padding:20px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div
+class="background-hearts"
+id="backgroundHearts">
+</div>
+
+<div class="container">
+
+<div
+class="card"
+id="card">
+
+<img
+id="mainImage"
+src="1.png">
+
+<div
+class="question"
+id="question">
+
+بيان تحبين عبدالرحمان؟ 🥺❤️
+
+</div>
+
+<button
+class="btn"
+id="nextBtn">
+
+مادري 🤷‍♀️
+
+</button>
+
+</div>
+</div>
+
+<script>
+
+let page = 1;
+
+let noClicks = 0;
+
+const card =
+document.getElementById("card");
+
+const question =
+document.getElementById("question");
+
+const image =
+document.getElementById("mainImage");
+
+const nextBtn =
+document.getElementById("nextBtn");
+
+function floatingHearts(){
+
+setInterval(()=>{
+
+const heart =
+document.createElement("div");
+
+heart.className =
+"bg-heart";
+
+heart.innerHTML =
+Math.random() > .5 ? "💖" : "💕";
+
+heart.style.left =
+Math.random()*100 + "vw";
+
+heart.style.fontSize =
+(15 + Math.random()*25)
++ "px";
+
+heart.style.animationDuration =
+(8 + Math.random()*8)
++ "s";
+
+document
+.getElementById(
+"backgroundHearts"
+)
+.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},16000);
+
+},700);
+
+}
+
+floatingHearts();
+
+function burstHearts(){
+
+for(let i=0;i<12;i++){
+
+const heart =
+document.createElement("div");
+
+heart.className =
+"click-heart";
+
+heart.innerHTML =
+Math.random() > .5
+? "💖"
+: "💗";
+
+heart.style.left =
+(window.innerWidth/2 +
+(Math.random()*120-60))
++ "px";
+
+heart.style.top =
+(window.innerHeight/2)
++ "px";
+
+document.body
+.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},1500);
+
+}
+
+}
+
+nextBtn.onclick = () => {
+
+burstHearts();
+
+if(page === 1){
+
+page = 2;
+
+image.src = "2.png";
+
+question.innerHTML =
+`
+كي مادري!! 😭
+
+<br><br>
+
+تحبيني أو لا؟
+`;
+
+nextBtn.innerHTML =
+"يمكن 🤭";
+
+return;
+
+}
+
+if(page === 2){
+
+page = 3;
+
+showChoicePage();
+
+}
+
+};
+
+function showChoicePage(){
+
+card.innerHTML =
+
+`
+
+<img src="3.png">
+
+<div class="question">
+
+كيييف هاذي يمكن؟!! 😭💔
+
+<br><br>
+
+قولي إيه أو لا
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn btn-love"
+id="loveBtn">
+
+❤️ أموت عليك
+
+</button>
+
+<button
+class="btn btn-no"
+id="noBtn">
+
+😒 لا
+
+</button>
+
+</div>
+
+`;
+
+const loveBtn =
+document.getElementById(
+"loveBtn"
+);
+
+const noBtn =
+document.getElementById(
+"noBtn"
+);
+
+loveBtn.onclick =
+showFinalPage;
+
+noBtn.onclick = () => {
+
+noClicks++;
+
+burstHearts();
+
+const x =
+Math.random()*220;
+
+const y =
+Math.random()*80;
+
+noBtn.style.left =
+x + "px";
+
+noBtn.style.top =
+y + "px";
+
+loveBtn.style.transform =
+`scale(${1 + noClicks*0.15})`;
+
+if(noClicks >= 5){
+
+noBtn.style.opacity =
+"0";
+
+noBtn.style.pointerEvents =
+"none";
+
+}
+
+};
+
+}
+function showFinalPage(){
+
+burstHearts();
+
+card.innerHTML =
+
+`
+
+<img src="4.png">
+
+<div class="question">
+
+❤️ بيان ❤️
+
+</div>
+
+<div
+class="typewriter"
+id="typewriter">
+
+</div>
+
+<button
+class="btn share-btn"
+onclick="shareSite()">
+
+📤 مشاركة الموقع
+
+</button>
+
+`;
+
+startTypewriter();
+
+}
+
+function startTypewriter(){
+
+const text = `
+
+بيان ❤️
+
+يمكن ما أعرف أوصف كل اللي بداخلي بكلمات،
+
+لكن وجودك صار شيئ جميل في حياتي
+
+كل مرة أشوف اسمك اتذكرك
+
+اموت عليك وعلى كلامك ونكدك
+
+يمكن ما أكون أفضل شخص في التعبير
+
+لكني احبك
+
+أتمنى أشوفك دائمًا سعيدة ❤️
+
+`;
+
+const target =
+document.getElementById(
+"typewriter"
+);
+
+let i = 0;
+
+const timer =
+setInterval(()=>{
+
+target.textContent +=
+text.charAt(i);
+
+i++;
+
+if(i >= text.length){
+
+clearInterval(timer);
+
+celebrate();
+
+}
+
+},45);
+
+}
+
+function celebrate(){
+
+for(let i=0;i<40;i++){
+
+setTimeout(()=>{
+
+const heart =
+document.createElement(
+"div"
+);
+
+heart.className =
+"click-heart";
+
+heart.innerHTML =
+Math.random() > .5
+? "💖"
+: "💕";
+
+heart.style.left =
+Math.random() *
+window.innerWidth
++ "px";
+
+heart.style.top =
+(window.innerHeight-50)
++ "px";
+
+document.body
+.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},1500);
+
+},i*100);
+
+}
+
+}
+
+function shareSite(){
+
+if(navigator.share){
+
+navigator.share({
+
+title:
+"❤️ بيان × عبدالرحمان ❤️",
+
+text:
+"شوفي المفاجأة 😍",
+
+url:
+window.location.href
+
+});
+
+}else{
+
+navigator.clipboard
+.writeText(
+window.location.href
+);
+
+alert(
+"تم نسخ رابط الموقع ❤️"
+);
+
+}
+
+}
+
+</script>
+
+</div>
+
+</body>
+
+</html>
